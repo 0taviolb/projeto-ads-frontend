@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators }
+  from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
-  selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  selector: 'app-login', 
+  imports: [ReactiveFormsModule], 
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -19,11 +20,9 @@ export class Login {
     email: ['', [Validators.required, Validators.email]],
     senha: ['', Validators.required]
   });
-
   entrar() {
     if (this.form.invalid || this.enviando()) return;
-    this.erro.set('');
-    this.enviando.set(true);
+    this.erro.set(''); this.enviando.set(true);
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => {
         this.enviando.set(false);
@@ -31,11 +30,8 @@ export class Login {
       },
       error: e => {
         this.enviando.set(false);
-        this.erro.set(
-          e.status === 401
-            ? 'Credenciais inválidas.'
-            : 'Não foi possível entrar. Verifique a API.'
-        );
+        this.erro.set(e.status === 401 ? 'Credenciais inválidas.' :
+          'Não foi possível entrar. Verifique a API.');
       }
     });
   }

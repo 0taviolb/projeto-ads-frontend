@@ -30,4 +30,8 @@ export class CategoriaService {
   atualizar(id: number, dados: CategoriaInput): Observable<Categoria> {
     return this.http.put<Categoria>(`${this.API}/${id}`,dados);
   }
+
+  alterarSituacao(id: number, ativa: boolean): Observable<Categoria> {
+    return this.http.patch<Categoria>(`${this.API}/${id}/situacao`, { ativa });
+  }
 }
